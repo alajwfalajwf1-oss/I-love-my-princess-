@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Heart Draw</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b0b0b;
+  font-family:Arial;
+}
+
+/* القلب */
+path{
+  fill:red; /* يمتلئ بالنهاية */
+  stroke:black; /* الخط أثناء الرسم */
+  stroke-width:0.6;
+  stroke-linecap:round;
+
+  /* سر الرسم */
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+
+  animation: draw 3s ease forwards;
+}
+
+/* الرسم */
+@keyframes draw{
+  0%{
+    stroke-dashoffset:1000;
+    fill:transparent;
+  }
+  80%{
+    fill:transparent;
+  }
+  100%{
+    stroke-dashoffset:0;
+    fill:red;
+  }
+}
+
+/* النص */
+text{
+  fill:white;
+  font-size:16px;
+  font-weight:bold;
+  opacity:0;
+  animation: show 1s ease forwards;
+  animation-delay:2.5s;
+}
+
+@keyframes show{
+  to{ opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<svg viewBox="0 0 200 200" width="400" height="400">
+
+  <!-- قلب بخط واحد متصل -->
+  <path d="
+    M100 160
+    C100 160, 40 120, 50 85
+    C60 50, 85 50, 100 70
+    C115 50, 140 50, 150 85
+    C160 120, 100 160, 100 160
+  "/>
+
+  <!-- النص داخل القلب -->
+  <text x="100" y="105" text-anchor="middle">
+    احبك بسملتي
+  </text>
+
+</svg>
+
+</body>
+</html>
